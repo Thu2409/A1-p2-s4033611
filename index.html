@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skin Undertone Lab</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for Editorial Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="hero-section">
+        <h1>THE UNDERT<span class="accent-text">O</span>NE LAB</h1>
+        <p>Uncover your skin's unique essence. Upload a photo and let our system reveal your true undertone.</p>
+    </header>
+
+    <main class="container">
+        <section class="upload-section">
+            <input type="file" id="imageUpload" accept="image/*" style="display: none;">
+            <button id="uploadButton" class="cta-button">UPLOAD YOUR PHOTO</button>
+            <p class="instructions">Click 'UPLOAD YOUR PHOTO' then click on a clear skin area in the image to sample its color.</p>
+        </section>
+
+        <section class="image-preview-section">
+            <div class="image-wrapper">
+                <canvas id="imageCanvas"></canvas>
+                <img id="uploadedImage" style="display: none;" alt="Uploaded Skin Tone Photo">
+                <div id="clickIndicator" class="click-indicator"></div>
+            </div>
+            <p id="canvasInstructions" class="instructions hidden">Click on your skin in the image to sample a color.</p>
+        </section>
+
+        <section class="results-section">
+            <div class="result-display">
+                <div class="sampled-color-swatch" id="sampledColorSwatch"></div>
+                <div class="color-details">
+                    <p>Sampled Color: <span id="rgbValue">RGB(---,---,---)</span></p>
+                    <p>Undertone: <strong id="undertoneResult">---</strong></p>
+                </div>
+            </div>
+
+            <div class="undertone-compass">
+                <div class="compass-sector warm" data-undertone="Warm">
+                    <span>WARM</span>
+                    <div class="example-swatches">
+                        <div style="background-color: #F0C496;"></div>
+                        <div style="background-color: #E6B88E;"></div>
+                        <div style="background-color: #DDAA80;"></div>
+                    </div>
+                </div>
+                <div class="compass-sector neutral" data-undertone="Neutral">
+                    <span>NEUTRAL</span>
+                    <div class="example-swatches">
+                        <div style="background-color: #E0C7B0;"></div>
+                        <div style="background-color: #D6BDAB;"></div>
+                        <div style="background-color: #CCB4A6;"></div>
+                    </div>
+                </div>
+                <div class="compass-sector cool" data-undertone="Cool">
+                    <span>COOL</span>
+                    <div class="example-swatches">
+                        <div style="background-color: #E2C0BF;"></div>
+                        <div style="background-color: #D6B4B3;"></div>
+                        <div style="background-color: #CBA8A7;"></div>
+                    </div>
+                </div>
+                <div class="compass-pointer" id="compassPointer"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer-section">
+        <p>&copy; 2025 The Undertone Lab. All rights reserved.</p>
+    </footer>
+
+    <!-- GSAP CDN for smooth animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,372 @@
+:root {
+    --color-primary: #1a1a1a;
+    --color-secondary: #fdfdfd;
+    --color-accent: #DAA520; /* Goldenrod for accent */
+    --color-text: #333;
+    --color-light-text: #999;
+    --color-border: #eee;
+
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Montserrat', sans-serif;
+}
+
+/* Base Styles */
+body {
+    font-family: var(--font-body);
+    color: var(--color-text);
+    margin: 0;
+    background-color: var(--color-secondary);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    flex-grow: 1;
+}
+
+/* Typography */
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    color: var(--color-primary);
+    line-height: 1.1;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+h1 {
+    font-size: clamp(2.5em, 5vw, 4.5em);
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 1.1em;
+    font-weight: 300;
+}
+
+strong {
+    font-weight: 500;
+}
+
+.accent-text {
+    color: var(--color-accent);
+}
+
+.instructions {
+    font-style: italic;
+    color: var(--color-light-text);
+    font-size: 0.95em;
+    margin-top: 15px;
+    opacity: 1;
+    transition: opacity 0.5s ease-out;
+}
+
+.instructions.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Header */
+.hero-section {
+    background-color: var(--color-primary);
+    color: var(--color-secondary);
+    text-align: center;
+    padding: 80px 20px;
+    border-bottom: 1px solid var(--color-accent);
+}
+
+.hero-section p {
+    max-width: 700px;
+    margin: 0 auto;
+    font-size: 1.2em;
+    font-weight: 300;
+}
+
+/* Upload Section */
+.upload-section {
+    text-align: center;
+    margin-bottom: 40px;
+    border: 1px dashed var(--color-border);
+    padding: 30px;
+}
+
+.cta-button {
+    background-color: var(--color-primary);
+    color: var(--color-secondary);
+    font-family: var(--font-body);
+    font-size: 1.1em;
+    font-weight: 500;
+    padding: 15px 30px;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    outline: none;
+}
+
+.cta-button:hover {
+    background-color: var(--color-accent);
+    color: var(--color-primary);
+}
+
+/* Image Preview Section */
+.image-preview-section {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 50px;
+}
+
+.image-wrapper {
+    position: relative;
+    max-width: 100%;
+    max-height: 600px;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    display: flex; /* To center canvas */
+    justify-content: center;
+    align-items: center;
+    background-color: #f9f9f9;
+}
+
+canvas {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    cursor: crosshair;
+    transition: opacity 0.5s ease-out;
+    opacity: 0; /* Hidden until image is loaded */
+}
+
+canvas.loaded {
+    opacity: 1;
+}
+
+.click-indicator {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background-color: var(--color-accent);
+    border: 2px solid var(--color-secondary);
+    border-radius: 50%; /* Make it round for precision */
+    transform: translate(-50%, -50%);
+    pointer-events: none; /* Allows clicks to pass through */
+    opacity: 0;
+    transition: opacity 0.2s ease-out;
+    z-index: 10;
+}
+
+.click-indicator.visible {
+    opacity: 1;
+}
+
+/* Results Section */
+.results-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    padding: 40px 0;
+    border-top: 1px solid var(--color-border);
+    text-align: center;
+    min-height: 200px; /* Ensure space for results */
+}
+
+.result-display {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background-color: #fff;
+    padding: 20px 30px;
+    border: 1px solid var(--color-border);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    min-width: 300px;
+    justify-content: center;
+    opacity: 0; /* Hidden until results are ready */
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.result-display.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.sampled-color-swatch {
+    width: 60px;
+    height: 60px;
+    border: 1px solid var(--color-light-text);
+    background-color: #ccc; /* Placeholder */
+    transition: background-color 0.5s ease;
+}
+
+.color-details p {
+    margin: 5px 0;
+    font-size: 1em;
+}
+
+.color-details strong {
+    font-size: 1.4em;
+    color: var(--color-primary);
+}
+
+/* Undertone Compass */
+.undertone-compass {
+    display: flex;
+    position: relative;
+    width: 100%;
+    max-width: 600px; /* Adjust as needed */
+    height: 150px; /* Height for sectors */
+    margin-top: 40px;
+    border: 1px solid var(--color-border);
+    opacity: 0; /* Hidden initially */
+    transform: translateY(20px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.undertone-compass.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.compass-sector {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    border-right: 1px solid var(--color-border);
+    transition: background-color 0.4s ease, transform 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    cursor: default; /* Not interactive itself */
+}
+
+.compass-sector:last-child {
+    border-right: none;
+}
+
+.compass-sector span {
+    font-family: var(--font-heading);
+    font-size: 1.2em;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--color-light-text);
+    transition: color 0.4s ease;
+}
+
+.compass-sector.active {
+    background-color: rgba(255, 255, 255, 0.8);
+    transform: scale(1.03);
+}
+
+.compass-sector.active span {
+    color: var(--color-primary);
+}
+
+.compass-sector .example-swatches {
+    display: flex;
+    gap: 5px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.compass-sector.active .example-swatches {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.example-swatches div {
+    width: 25px;
+    height: 25px;
+    border: 1px solid rgba(0,0,0,0.1);
+}
+
+/* Specific example swatches - colors defined in HTML for simplicity */
+.compass-sector.warm .example-swatches div:nth-child(1) { background-color: #F0C496; }
+.compass-sector.warm .example-swatches div:nth-child(2) { background-color: #E6B88E; }
+.compass-sector.warm .example-swatches div:nth-child(3) { background-color: #DDAA80; }
+
+.compass-sector.neutral .example-swatches div:nth-child(1) { background-color: #E0C7B0; }
+.compass-sector.neutral .example-swatches div:nth-child(2) { background-color: #D6BDAB; }
+.compass-sector.neutral .example-swatches div:nth-child(3) { background-color: #CCB4A6; }
+
+.compass-sector.cool .example-swatches div:nth-child(1) { background-color: #E2C0BF; }
+.compass-sector.cool .example-swatches div:nth-child(2) { background-color: #D6B4B3; }
+.compass-sector.cool .example-swatches div:nth-child(3) { background-color: #CBA8A7; }
+
+
+.compass-pointer {
+    position: absolute;
+    top: -15px; /* Position above the sectors */
+    left: 50%;
+    width: 30px;
+    height: 30px;
+    background-color: var(--color-accent);
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%); /* Triangle pointing down */
+    transform: translateX(-50%) rotate(0deg); /* Initial position (Neutral) */
+    transform-origin: bottom center;
+    z-index: 20;
+    transition: transform 1s ease-out; /* Smooth transition for rotation */
+    opacity: 0;
+}
+
+.compass-pointer.visible {
+    opacity: 1;
+}
+
+/* Footer */
+.footer-section {
+    text-align: center;
+    padding: 30px 20px;
+    background-color: var(--color-primary);
+    color: var(--color-secondary);
+    font-size: 0.9em;
+    margin-top: 60px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 60px 20px;
+    }
+
+    h1 {
+        font-size: clamp(2em, 8vw, 3.5em);
+    }
+
+    .result-display {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .color-details {
+        margin-top: 15px;
+    }
+
+    .undertone-compass {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .compass-sector {
+        border-right: none;
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .compass-sector:last-child {
+        border-bottom: none;
+    }
+
+    .compass-pointer {
+        display: none; /* Pointer doesn't make sense in stacked layout */
+    }
+}
